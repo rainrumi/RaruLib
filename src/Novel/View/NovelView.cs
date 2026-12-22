@@ -182,12 +182,7 @@ namespace RaruLib
 
         private void Update()
         {
-            if (!IsAdvanceInputPressed())
-            {
-                return;
-            }
-
-            if (isTyping)
+            if (isTyping && IsAdvanceInputPressed())
             {
                 typingCts?.Cancel();
             }
@@ -258,6 +253,8 @@ namespace RaruLib
                         UniTask.WaitUntil(IsAdvanceInputPressed,
                             cancellationToken: cancellationToken),
                         UniTask.Delay(TimeSpan.FromSeconds(autoWait), cancellationToken: cancellationToken));
+                    // êÊÇ…èIÇÌÇÁÇ»Ç©Ç¡ÇΩì¸óÕë“ÇøÇ©éûä‘ë“ÇøÇâèú
+                    linkedTokenSource.Cancel();
                 }
             }
             finally
